@@ -282,9 +282,20 @@ plt.savefig(os.path.join(RESULT_DIR, "confusion_matrix.png"), dpi=150, bbox_inch
 plt.close()
 
 # 輸出最終指標
-print("\n測試集準確率 (Accuracy): {:.2f}%".format(np.mean(np.array(y_pred) == np.array(y_true)) * 100))
+test_acc = np.mean(np.array(y_pred) == np.array(y_true)) * 100
+report_str = classification_report(y_true, y_pred, labels=[0, 1], target_names=['Cat', 'Dog'])
+print("\n測試集準確率 (Accuracy): {:.2f}%".format(test_acc))
 print("\n詳細分類報告：")
-print(classification_report(y_true, y_pred, labels=[0, 1], target_names=['Cat', 'Dog']))
+print(report_str)
+
+# 把結果存成 txt
+result_txt_path = os.path.join(RESULT_DIR, "results.txt")
+with open(result_txt_path, "w", encoding="utf-8") as f:
+    f.write(f"測試集準確率 (Accuracy): {test_acc:.2f}%\n\n")
+    f.write("詳細分類報告：\n")
+    f.write(report_str)
+
+print(f"結果已存至: {result_txt_path}")
 
 # ==========================================
 # 獨立 Cell：篩選貓狗各 5 張並執行 SHAP

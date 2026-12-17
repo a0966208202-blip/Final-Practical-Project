@@ -1,0 +1,11 @@
+測試集準確率 (Accuracy): 98.00%
+
+詳細分類報告：
+              precision    recall  f1-score   support
+
+         Cat       0.98      0.98      0.98        50
+         Dog       0.98      0.98      0.98        50
+
+    accuracy                           0.98       100
+   macro avg       0.98      0.98      0.98       100
+weighted avg       0.98      0.98      0.98       100
